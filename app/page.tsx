@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Flock } from "@/components/Flock";
 import { Marked } from "@/components/Marked";
+import { RagBoard } from "@/components/RagBoard";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Thumb } from "@/components/Thumb";
-import { formatMonth, getAllCaseStudies } from "@/lib/case-studies";
-import { about, education, experience, otherProjects, site } from "@/content/site";
+import { about, education, experience, otherProjects, project, site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -30,8 +29,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 export default function Home() {
-  const work = getAllCaseStudies();
-
   return (
     <>
       <script
@@ -135,30 +132,14 @@ export default function Home() {
             ))}
           </Section>
 
-          <section id="work" className="section work" aria-labelledby="work-label">
-            <h2 id="work-label" className="label">
-              02 — Selected work
-            </h2>
-            <ul className="work-list">
-              {work.map((project) => (
-                <li key={project.slug}>
-                  <Link href={`/work/${project.slug}`} className="work-row">
-                    <Thumb slug={project.slug} />
-                    <div>
-                      <h3 className="work-row__title">{project.title}</h3>
-                      <p className="work-row__summary">{project.summary}</p>
-                      <p className="work-row__meta mono">
-                        {project.status} ·{" "}
-                        <time dateTime={project.written}>
-                          {formatMonth(project.written)}
-                        </time>
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Section id="work" title="Selected work">
+            <h3 className="project__name">{project.name}</h3>
+            <p className="project__text">
+              <Marked text={project.text} />
+            </p>
+            <p className="stack mono">{project.stack.join(", ")}</p>
+            <RagBoard />
+          </Section>
 
           <section id="other" className="section" aria-labelledby="other-label">
             <h2 id="other-label" className="label">

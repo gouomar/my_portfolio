@@ -74,6 +74,12 @@ export const about = [
   "I study software engineering at [1337](https://1337.ma), and I’m looking for an international or remote internship in production AI, [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) and evaluation, or backend and distributed systems.",
 ] as const;
 
+export const project = {
+  name: "Codebase RAG",
+  text: "Ask a question about the 1,969-file vLLM codebase and get an answer with the exact places it came from. All on a laptop CPU, with no paid API. Built from scratch: a chunker that cuts at functions, BM25 ranking, hybrid search, an index that updates **only what changed**, a CLI and an HTTP API.",
+  stack: ["Python", "BM25", "MiniLM", "Qwen3-0.6B", "FastAPI"],
+};
+
 export const otherProjects = [
   {
     name: "MedicAtlas",
