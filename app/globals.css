@@ -344,6 +344,29 @@ textarea,
   margin-bottom: 1rem;
 }
 
+/* A number worth noticing, without leaving the sentence. */
+mark {
+  padding: 0.05em 0.25em;
+  background: rgba(53, 80, 107, 0.08);
+  color: var(--ink);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* A word that leads to its definition */
+.term {
+  color: inherit;
+  border-bottom: 1px dotted var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+.term:hover,
+.term:focus-visible {
+  background: rgba(53, 80, 107, 0.08);
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent);
+}
+
 /* Selected work */
 
 .work .label {
