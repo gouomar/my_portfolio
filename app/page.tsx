@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Flock } from "@/components/Flock";
+import { Marked } from "@/components/Marked";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Thumb } from "@/components/Thumb";
 import { formatMonth, getAllCaseStudies } from "@/lib/case-studies";
-import { education, otherProjects, site } from "@/content/site";
+import { about, education, otherProjects, site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -16,6 +17,17 @@ const person = {
   email: `mailto:${site.email}`,
   sameAs: [site.socials.github, site.socials.linkedin],
 };
+
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="section" aria-labelledby={`${id}-label`}>
+      <h2 id={`${id}-label`} className="label">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   const work = getAllCaseStudies();
@@ -80,23 +92,19 @@ export default function Home() {
         </header>
 
         <main id="content" className="content">
-          <section id="about" className="section about" aria-labelledby="about-label">
-            <h2 id="about-label" className="label">
-              01 — About
-            </h2>
-            <p>
-              I build backend systems where correctness under concurrency
-              matters more than how the demo looks. Two years of math and
-              physics, then two years of low-level systems work — most of what
-              I do now is making async, distributed pieces behave like one
-              thing.
-            </p>
-            <p>
-              Currently VP of <strong>Praxis</strong>, building{" "}
-              <strong>MedicAtlas</strong> with a small team. Looking for
-              backend roles centered on scalable coordination.
-            </p>
-          </section>
+          <Section id="about" title="About">
+            {about.map((paragraph, i) => (
+              <p key={paragraph}>
+                <Marked text={paragraph} />
+                {i === about.length - 1 && (
+                  <>
+                    {" "}
+                    <a href={`mailto:${site.email}`}>Write to me</a>.
+                  </>
+                )}
+              </p>
+            ))}
+          </Section>
 
           <section id="work" className="section work" aria-labelledby="work-label">
             <h2 id="work-label" className="label">

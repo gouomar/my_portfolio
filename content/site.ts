@@ -27,6 +27,14 @@ export const site = {
   ],
 } as const;
 
+/** The About section, one string per paragraph. **Double stars**
+ *  highlight, [term](url) links a word to its definition. */
+export const about = [
+  "I build AI systems and the backends under them. I focus on where they break: retrieval that misses the right source, a model that answers without one, threads that corrupt shared state.",
+  "At [OCP Group](https://www.ocpgroup.ma), I built an agent that checks its own quotes before it answers, and a simulation [backtested](https://en.wikipedia.org/wiki/Backtesting) on **204 real unloadings**. On my own, I built search over a **1,969-file codebase** and a [deadlock](https://en.wikipedia.org/wiki/Deadlock_%28computer_science%29)-free scheduler in C, to understand the layers underneath.",
+  "I study software engineering at [1337](https://1337.ma), and I’m looking for an international or remote internship in production AI, [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) and evaluation, or backend and distributed systems.",
+] as const;
+
 export const otherProjects = [
   {
     name: "MedicAtlas",

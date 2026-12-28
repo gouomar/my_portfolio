@@ -326,21 +326,17 @@ textarea,
 
 /* About */
 
-.about p {
+#about p {
   margin: 0;
   font-size: 1.05rem;
 }
 
-.about p + p {
+#about p + p {
   margin-top: 1rem;
   color: var(--body);
 }
 
-.about strong {
-  font-weight: 500;
-}
-
-.about .label {
+#about .label {
   margin-bottom: 1rem;
 }
 
