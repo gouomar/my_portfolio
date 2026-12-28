@@ -763,26 +763,31 @@ mark {
   }
 }
 
-@media (max-width: 760px) {
-  .flow__steps {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.5rem;
+@media (max-width: 520px) {
+  .job__steps li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
   }
 
-  .flow__step {
-    max-width: none;
+  .board .board__title {
+    min-height: 3em;
   }
 
-  .flow__step + .flow__step::before {
-    content: "↓";
-    top: -1.35rem;
-    left: 50%;
-    transform: translateX(-50%);
+  .board__steps {
+    justify-content: space-between;
+    font-size: 0.75rem;
   }
 
-  .stats {
-    flex-direction: column;
+  .board__steps button:not(:first-of-type) {
+    margin-left: 0;
+  }
+
+  .board__steps button:not(:first-of-type)::before {
+    left: -0.95rem;
+  }
+
+  .board__strip {
+    gap: 1px;
   }
 }
 
@@ -806,9 +811,7 @@ mark {
   .skip-link,
   .flock,
   .flock-note,
-  .sidebar nav,
-  .case__back,
-  .thumb {
+  .sidebar nav {
     display: none;
   }
 
@@ -824,8 +827,7 @@ mark {
     border: none;
   }
 
-  .content,
-  .case {
+  .content {
     max-width: none;
     padding: 0;
   }
@@ -842,15 +844,8 @@ mark {
     word-break: break-all;
   }
 
-  .section,
-  .case__section,
-  .flow,
-  .stats {
+  .job__steps li,
+  .board {
     break-inside: avoid;
-  }
-
-  .flow__steps,
-  .stat {
-    background: #fff;
   }
 }
