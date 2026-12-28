@@ -161,21 +161,17 @@ export default function Home() {
             </p>
           </Section>
 
-          <section
-            id="education"
-            className="section education"
-            aria-labelledby="education-label"
-          >
-            <h2 id="education-label" className="label">
-              04 — Education
-            </h2>
+          <Section id="education" title="Education">
             {education.map((entry) => (
               <div key={entry.school} className="edu-row">
-                <span className="edu-row__school">{entry.school}</span>
+                <div>
+                  <h3 className="edu-row__school">{entry.school}</h3>
+                  <p className="edu-row__detail">{entry.detail}</p>
+                </div>
                 <span className="edu-row__period mono">{entry.period}</span>
               </div>
             ))}
-          </section>
+          </Section>
 
           <SiteFooter />
         </main>

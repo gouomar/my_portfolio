@@ -651,10 +651,6 @@ mark {
 
 /* Education */
 
-.education {
-  margin-bottom: 3rem;
-}
-
 .edu-row {
   display: flex;
   justify-content: space-between;
@@ -667,7 +663,15 @@ mark {
 }
 
 .edu-row__school {
+  margin: 0;
+  font-size: 0.95rem;
   font-weight: 500;
+}
+
+.edu-row__detail {
+  margin: 0;
+  color: var(--body);
+  font-size: 0.875rem;
 }
 
 .edu-row__period {

@@ -99,6 +99,6 @@ export const otherProjects = [
 ] as const;
 
 export const education = [
-  { school: "1337 / UM6P — Systems Programming", period: "2025–present" },
-  { school: "CPGE MP — Maths & Physics", period: "2023–2025" },
+  { school: "1337 Coding School", detail: "Software engineering, 42 Network", period: "2025–present" },
+  { school: "CPGE, MP track", detail: "Mathematics and physics", period: "2023–2025" },
 ] as const;
