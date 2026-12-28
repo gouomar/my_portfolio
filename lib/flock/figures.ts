@@ -54,6 +54,12 @@ export const FIGURES: Record<string, Figure> = {
     points: along((u) => polar(6 + 52 * u, u * TAU * 1.9), false),
     turns: true,
   },
+  cube: {
+    // Two squares, and the middle of the edges that join them.
+    points: [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([x, y]): Point[] =>
+      [0, 0.5, 1].map((far): Point => [x * 28 - 17 + far * 34, y * 28 + 17 - far * 34]),
+    ),
+  },
 };
 
 /** Where a figure's points are after t seconds. */
