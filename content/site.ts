@@ -82,12 +82,19 @@ export const project = {
 
 export const otherProjects = [
   {
-    name: "MedicAtlas",
-    blurb: "unified health history from scanned medical reports",
+    name: "Call Me Maybe",
+    blurb: "constrained decoding for a 0.6B language model. It blocks every token that would break the format, so each function call it returns is valid JSON.",
+    repo: "https://github.com/gouomar/call_me_maybe",
   },
   {
     name: "Arabic OCR",
-    blurb: "a CNN built from scratch for handwritten Arabic letters",
+    blurb: "a CNN for the 28 handwritten Arabic letters. A confusion matrix on held-out images shows which ones it mixes up.",
+    repo: "https://github.com/gouomar/Arabic_OCR",
+  },
+  {
+    name: "Codexion",
+    blurb: "a thread scheduler in C that cannot deadlock. ThreadSanitizer found no data races across thousands of stress runs.",
+    repo: "https://github.com/gouomar/codexion",
   },
 ] as const;
 

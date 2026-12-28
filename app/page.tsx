@@ -141,14 +141,16 @@ export default function Home() {
             <RagBoard />
           </Section>
 
-          <section id="other" className="section" aria-labelledby="other-label">
-            <h2 id="other-label" className="label">
-              03 — Other projects
-            </h2>
+          <Section id="other" title="Other projects">
             <ul className="other-list">
               {otherProjects.map((project) => (
                 <li key={project.name}>
-                  <strong>{project.name}</strong> — {project.blurb}
+                  <strong>
+                    <a href={project.repo} className="term">
+                      {project.name}
+                    </a>
+                  </strong>
+                  : {project.blurb}
                 </li>
               ))}
             </ul>
@@ -157,7 +159,7 @@ export default function Home() {
                 Smaller builds (libft, push_swap, pygrep, and others) on GitHub →
               </a>
             </p>
-          </section>
+          </Section>
 
           <section
             id="education"
