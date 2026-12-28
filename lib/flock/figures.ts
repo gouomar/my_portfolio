@@ -42,6 +42,14 @@ export const FIGURES: Record<string, Figure> = {
       return [3.1 * 16 * Math.sin(a) ** 3, -3.1 * (y + 2)];
     }, true),
   },
+  infinity: {
+    // Half a step off, so that no dot sits where the line crosses itself.
+    points: along((u) => {
+      const a = u * TAU;
+      const d = 1 + Math.sin(a) ** 2;
+      return [(68 * Math.cos(a)) / d, (80 * Math.sin(a) * Math.cos(a)) / d];
+    }, true, 0.5),
+  },
 };
 
 /** Where a figure's points are after t seconds. */
