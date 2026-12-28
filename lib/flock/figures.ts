@@ -60,6 +60,9 @@ export const FIGURES: Record<string, Figure> = {
       [0, 0.5, 1].map((far): Point => [x * 28 - 17 + far * 34, y * 28 + 17 - far * 34]),
     ),
   },
+  wave: {
+    points: along((u) => [(u - 0.5) * 140, Math.sin(u * TAU * 1.5) * 27], false),
+  },
 };
 
 /** Where a figure's points are after t seconds. */
