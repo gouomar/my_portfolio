@@ -27,10 +27,8 @@ const pageTitle = `${site.name} — ${site.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: pageTitle,
-    template: `%s — ${site.name}`,
-  },
+  title: { default: pageTitle, template: `%s — ${site.name}` },
+  alternates: { canonical: "/" },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -64,9 +62,7 @@ export default function RootLayout({
       lang="en"
       className={`${serif.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

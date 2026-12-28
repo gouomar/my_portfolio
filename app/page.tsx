@@ -1,10 +1,8 @@
 import { Flock } from "@/components/Flock";
+import { Footer } from "@/components/Footer";
 import { Marked } from "@/components/Marked";
 import { RagBoard } from "@/components/RagBoard";
-import { Footer } from "@/components/Footer";
 import { about, education, experience, otherProjects, project, site } from "@/content/site";
-
-export const metadata = { alternates: { canonical: "/" } };
 
 const person = {
   "@context": "https://schema.org",
