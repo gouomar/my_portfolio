@@ -7,7 +7,8 @@
     "diagrams": "tsx scripts/render-diagrams.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:flock": "tsx scripts/check-flock-shapes.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
