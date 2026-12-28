@@ -38,7 +38,7 @@ export default function Home() {
           <div>
             <h1 className="sidebar__name">{site.name}</h1>
             <p className="sidebar__role mono">{site.role}</p>
-            <p className="sidebar__tagline">“{site.tagline}”</p>
+            <p className="sidebar__tagline">{site.tagline}</p>
             <nav aria-label="Sections">
               <ul className="sidebar__nav">
                 {site.nav.map((item) => (
