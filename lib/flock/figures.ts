@@ -50,6 +50,10 @@ export const FIGURES: Record<string, Figure> = {
       return [(68 * Math.cos(a)) / d, (80 * Math.sin(a) * Math.cos(a)) / d];
     }, true, 0.5),
   },
+  spiral: {
+    points: along((u) => polar(6 + 52 * u, u * TAU * 1.9), false),
+    turns: true,
+  },
 };
 
 /** Where a figure's points are after t seconds. */
