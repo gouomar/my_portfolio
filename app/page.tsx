@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Flock } from "@/components/Flock";
 import { Marked } from "@/components/Marked";
 import { RagBoard } from "@/components/RagBoard";
@@ -61,12 +60,11 @@ export default function Home() {
             <details className="flock-note">
               <summary>Curious about the cursor?</summary>
               <p>
-                Twelve dots follow your mouse, form a ring, then all cross
-                through the same centre at once, the classic case where moving
-                agents jam. Each dot books a departure time whose path stays
-                clear of the others, the same space-time planning behind{" "}
-                <Link href="/work/fly-in">Fly-In</Link>. Rest the mouse and they
-                keep reshaping, never touching.
+                Twelve dots follow your mouse without touching. Point at a link
+                and they find it. Move over a line of text and they walk on it.
+                Rest on an empty spot and they all cross through the same centre
+                at once: each one books a departure time that keeps its path
+                clear.
               </p>
             </details>
           </div>
