@@ -4,7 +4,7 @@ import { Marked } from "@/components/Marked";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Thumb } from "@/components/Thumb";
 import { formatMonth, getAllCaseStudies } from "@/lib/case-studies";
-import { about, education, otherProjects, site } from "@/content/site";
+import { about, education, experience, otherProjects, site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -103,6 +103,35 @@ export default function Home() {
                   </>
                 )}
               </p>
+            ))}
+          </Section>
+
+          <Section id="experience" title="Experience">
+            {experience.map((job) => (
+              <article key={job.company}>
+                <div className="job__head">
+                  <h3 className="job__company">{job.company}</h3>
+                  <span className="job__period mono">{job.period}</span>
+                </div>
+                <p className="job__title">{job.title}</p>
+                <p className="job__summary">
+                  <Marked text={job.summary} />
+                </p>
+                <p className="job__scope">
+                  <Marked text={job.scope} />
+                </p>
+                <ol className="job__steps">
+                  {job.steps.map((step) => (
+                    <li key={step.name}>
+                      <h4>{step.name}</h4>
+                      <p>
+                        <Marked text={step.detail} />
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="stack mono">{job.stack.join(", ")}</p>
+              </article>
             ))}
           </Section>
 

@@ -27,6 +27,45 @@ export const site = {
   ],
 } as const;
 
+/**
+ * Work done with a team. Each step is one part of the system, in the order
+ * data moves through it. **Double stars** highlight a number. Keep client names, amounts and operational data out of here.
+ */
+export const experience = [
+  {
+    company: "OCP Group",
+    title: "AI Product Engineer, AgentX program",
+    period: "Sep – Nov 2026",
+    summary:
+      "Selected from **345 applications**. We built the contracts and logistics platform for the raw-materials procurement team and pitched it live to OCP management. Nothing the model reads is saved until a person approves it.",
+    scope:
+      "My part: the agent’s retrieval and quote checks, the simulation and forecasts, planning re-imports, and most of the interface. The backend passes **508 tests**.",
+    steps: [
+      {
+        name: "Extract",
+        detail:
+          "Contracts can contradict themselves or hide instructions to the model. As a team, we scored versions on the same 6 test contracts: field accuracy rose from **94.7% to 100%**, and planted traps that worked fell from **2 of 3 to none**.",
+      },
+      {
+        name: "Retrieve",
+        detail:
+          "Questions rarely use the contract’s words, or even its language. An Arabic question finds the matching clause in a Chinese contract, **ranked first**. Weak matches never reach the model.",
+      },
+      {
+        name: "Verify",
+        detail:
+          "Code checks each quote against its source and drops any it can’t find. The agent handled **8 of 8** test questions correctly, including one with no answer, in a median of **2.1 s**.",
+      },
+      {
+        name: "Simulate",
+        detail:
+          "A queue simulation tries about **250 schedule changes** in 160 ms and proposes the best one. Backtested on **204 real unloadings**, its median error is 1.0 day.",
+      },
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Next.js"],
+  },
+] as const;
+
 /** The About section, one string per paragraph. **Double stars**
  *  highlight, [term](url) links a word to its definition. */
 export const about = [

@@ -340,6 +340,91 @@ textarea,
   margin-bottom: 1rem;
 }
 
+/* Experience: one job, told as the steps data takes through the system */
+
+.job__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.job__company {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.job__period {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.job__title {
+  margin: 0.15rem 0 1rem;
+  font-weight: 500;
+}
+
+.job__summary {
+  margin: 0;
+  color: var(--body);
+}
+
+.job__steps {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job__steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  padding: 0 0 1.35rem 1.5rem;
+}
+
+.job__steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* The path: a node per step, joined to the next one. */
+.job__steps li::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.job__steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  bottom: -0.2rem;
+  left: 4px;
+  width: 1px;
+  background: var(--accent-line);
+}
+
+.job__steps h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.job__steps p {
+  margin: 0;
+  color: var(--body);
+  font-size: 0.95rem;
+}
+
 /* A number worth noticing, without leaving the sentence. */
 mark {
   padding: 0.05em 0.25em;
@@ -361,6 +446,17 @@ mark {
   background: rgba(53, 80, 107, 0.08);
   border-bottom-style: solid;
   border-bottom-color: var(--accent);
+}
+
+.job__scope {
+  margin: 0.75rem 0 0;
+  color: var(--body);
+}
+
+.stack {
+  margin: 0.75rem 0 0;
+  color: var(--faint);
+  font-size: 0.75rem;
 }
 
 /* Selected work */
