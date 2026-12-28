@@ -83,6 +83,13 @@ export const FIGURES: Record<string, Figure> = {
       ...arc([30, 0], 36, TAU - 1.44, 1.44, 6).slice(1, 5),
     ].map((p) => rotate(p, -0.4)),
   },
+  diamond: {
+    points: [
+      [-30, -34], [-10, -34], [10, -34], [30, -34],
+      [-54, -9], [0, -9], [54, -9],
+      [-36, 11], [36, 11], [-18, 31], [18, 31], [0, 51],
+    ],
+  },
 };
 
 /** Where a figure's points are after t seconds. */
