@@ -30,6 +30,13 @@ function along(curve: (u: number) => Point, closed: boolean, offset = 0): Point[
 
 const polar = (r: number, a: number): Point => [Math.cos(a) * r, Math.sin(a) * r];
 
+/** Points from one angle to another on a circle, ends included. */
+const arc = ([x, y]: Point, r: number, from: number, to: number, count: number): Point[] =>
+  Array.from({ length: count }, (_, k) => {
+    const [px, py] = polar(r, from + ((to - from) * k) / (count - 1));
+    return [x + px, y + py];
+  });
+
 export const FIGURES: Record<string, Figure> = {
   star: {
     points: Array.from({ length: DOTS }, (_, k) => polar(k % 2 ? 30 : 56, k * STEP - TAU / 4)),
@@ -69,6 +76,12 @@ export const FIGURES: Record<string, Figure> = {
       return polar(14 + out * 15, Math.floor(k / 4) * (TAU / 3) + out * 0.42);
     }),
     turns: true,
+  },
+  moon: {
+    points: [
+      ...arc([0, 0], 50, 0.8, TAU - 0.8, 8),
+      ...arc([30, 0], 36, TAU - 1.44, 1.44, 6).slice(1, 5),
+    ].map((p) => rotate(p, -0.4)),
   },
 };
 
