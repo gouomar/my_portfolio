@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { lastUpdated } from "@/lib/build-info";
+import { lastUpdated } from "@/lib/last-updated";
 import { getAllCaseStudies } from "@/lib/case-studies";
 import { site } from "@/content/site";
 

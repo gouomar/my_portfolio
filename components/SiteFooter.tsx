@@ -1,4 +1,4 @@
-import { lastUpdated } from "@/lib/build-info";
+import { lastUpdated } from "@/lib/last-updated";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
