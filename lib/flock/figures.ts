@@ -13,12 +13,34 @@ export type Figure = {
   turns?: boolean;
 };
 
+/** Twelve points at equal distances along a curve, u from 0 to 1. */
+function along(curve: (u: number) => Point, closed: boolean, offset = 0): Point[] {
+  const samples = Array.from({ length: 1201 }, (_, i) => curve(i / 1200));
+  const lengths = [0];
+  for (let i = 1; i < samples.length; i++) {
+    const [a, b] = [samples[i - 1], samples[i]];
+    lengths.push(lengths[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+  }
+  const total = lengths[lengths.length - 1];
+  return Array.from({ length: DOTS }, (_, k) => {
+    const goal = ((k + offset) / (closed ? DOTS : DOTS - 1)) * total;
+    return samples[Math.max(0, lengths.findIndex((l) => l >= goal - 1e-6))];
+  });
+}
+
 const polar = (r: number, a: number): Point => [Math.cos(a) * r, Math.sin(a) * r];
 
 export const FIGURES: Record<string, Figure> = {
   star: {
     points: Array.from({ length: DOTS }, (_, k) => polar(k % 2 ? 30 : 56, k * STEP - TAU / 4)),
     turns: true,
+  },
+  heart: {
+    points: along((u) => {
+      const a = u * TAU;
+      const y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+      return [3.1 * 16 * Math.sin(a) ** 3, -3.1 * (y + 2)];
+    }, true),
   },
 };
 
