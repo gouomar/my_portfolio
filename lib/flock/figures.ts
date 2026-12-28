@@ -63,6 +63,13 @@ export const FIGURES: Record<string, Figure> = {
   wave: {
     points: along((u) => [(u - 0.5) * 140, Math.sin(u * TAU * 1.5) * 27], false),
   },
+  pinwheel: {
+    points: Array.from({ length: DOTS }, (_, k) => {
+      const out = k % 4;
+      return polar(14 + out * 15, Math.floor(k / 4) * (TAU / 3) + out * 0.42);
+    }),
+    turns: true,
+  },
 };
 
 /** Where a figure's points are after t seconds. */
