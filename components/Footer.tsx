@@ -1,10 +1,13 @@
 import { lastUpdated } from "@/lib/last-updated";
 import { site } from "@/content/site";
 
-export function SiteFooter() {
+export function Footer() {
   return (
     <footer className="footer">
-      <p>Built to be read, not scrolled through.</p>
+      <p>
+        Built with <a href="https://nextjs.org">Next.js</a>, deployed on{" "}
+        <a href="https://vercel.com">Vercel</a>.
+      </p>
       <p>
         Last updated <time dateTime={lastUpdated.iso}>{lastUpdated.label}</time>
         {" · "}

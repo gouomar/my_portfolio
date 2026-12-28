@@ -1,7 +1,7 @@
 import { Flock } from "@/components/Flock";
 import { Marked } from "@/components/Marked";
 import { RagBoard } from "@/components/RagBoard";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Footer } from "@/components/Footer";
 import { about, education, experience, otherProjects, project, site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -171,7 +171,7 @@ export default function Home() {
             ))}
           </Section>
 
-          <SiteFooter />
+          <Footer />
         </main>
       </div>
     </>

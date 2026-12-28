@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Flow } from "@/components/Flow";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Footer } from "@/components/Footer";
 import { formatMonth, getCaseStudy, SECTIONS } from "@/lib/case-studies";
 
 export function caseStudyMetadata(slug: string): Metadata {
@@ -103,7 +103,7 @@ export function CaseStudy({ slug }: { slug: string }) {
           </section>
         </article>
 
-        <SiteFooter />
+        <Footer />
       </main>
     </>
   );
