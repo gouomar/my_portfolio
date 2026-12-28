@@ -1,5 +1,5 @@
 import { homeOgImage, ogSize } from "@/lib/og";
-import { site } from "@/lib/site";
+import { site } from "@/content/site";
 
 export const alt = `${site.name} — ${site.role}`;
 export const size = ogSize;

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Work_Sans } from "next/font/google";
-import { site } from "@/lib/site";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const serif = Fraunces({

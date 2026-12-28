@@ -3,7 +3,7 @@ import { Flock } from "@/components/Flock";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Thumb } from "@/components/Thumb";
 import { formatMonth, getAllCaseStudies } from "@/lib/case-studies";
-import { education, otherProjects, site } from "@/lib/site";
+import { education, otherProjects, site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 

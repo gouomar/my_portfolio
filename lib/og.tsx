@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { getCaseStudy } from "@/lib/case-studies";
-import { site } from "@/lib/site";
+import { site } from "@/content/site";
 
 /**
  * Link-preview cards, rendered once at build time in the site's own type.

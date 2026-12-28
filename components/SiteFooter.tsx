@@ -1,5 +1,5 @@
 import { lastUpdated } from "@/lib/build-info";
-import { site } from "@/lib/site";
+import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
