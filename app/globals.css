@@ -105,6 +105,26 @@ textarea,
   color: var(--bg);
 }
 
+/* Cursor flock (homepage, desktop only). Same query as components/Flock.tsx;
+   sized to the window's inner size, which is what the canvas buffer uses. */
+
+.flock {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .flock {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+}
+
 /* ── Homepage layout ─────────────────────────────────────────────────── */
 
 .home {
@@ -727,6 +747,7 @@ mark {
   }
 
   .skip-link,
+  .flock,
   .sidebar nav {
     display: none;
   }

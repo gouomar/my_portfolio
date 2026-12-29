@@ -1,3 +1,4 @@
+import { Flock } from "@/components/Flock";
 import { Footer } from "@/components/Footer";
 import { Marked } from "@/components/Marked";
 import { RagBoard } from "@/components/RagBoard";
@@ -35,6 +36,8 @@ export default function Home() {
       <a href="#content" className="skip-link">
         Skip to content
       </a>
+
+      <Flock />
 
       <div className="home">
         <header className="sidebar">
