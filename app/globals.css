@@ -105,84 +105,6 @@ textarea,
   color: var(--bg);
 }
 
-/* Cursor flock (homepage, desktop only). Same query as components/Flock.tsx;
-   sized to the window's inner size, which is what the canvas buffer uses. */
-
-.flock {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .flock {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 5;
-    display: block;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-  }
-}
-
-/* "Curious about the cursor?" — space is reserved on desktop so revealing it
-   moves nothing; it becomes visible once Flock.tsx sets data-flock="on". */
-
-.flock-note {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .flock-note {
-    display: block;
-    visibility: hidden;
-  }
-
-  :root[data-flock="on"] .flock-note {
-    visibility: visible;
-  }
-}
-
-.flock-note {
-  max-width: 21rem;
-  margin-top: 2.5rem;
-}
-
-.flock-note summary {
-  display: inline-block;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  cursor: pointer;
-  list-style: none;
-  border-bottom: 1px dashed var(--rule);
-}
-
-.flock-note summary::-webkit-details-marker {
-  display: none;
-}
-
-.flock-note summary::after {
-  content: " +";
-}
-
-.flock-note[open] summary::after {
-  content: " −";
-}
-
-.flock-note summary:hover,
-.flock-note[open] summary {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-
-.flock-note p {
-  margin: 0.75rem 0 0;
-  color: var(--body);
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
 /* ── Homepage layout ─────────────────────────────────────────────────── */
 
 .home {
@@ -287,10 +209,6 @@ textarea,
 
   .sidebar__nav {
     margin-top: 3rem;
-  }
-
-  .flock-note {
-    margin-top: 2rem;
   }
 
   .content {
@@ -809,8 +727,6 @@ mark {
   }
 
   .skip-link,
-  .flock,
-  .flock-note,
   .sidebar nav {
     display: none;
   }

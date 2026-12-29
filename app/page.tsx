@@ -1,4 +1,3 @@
-import { Flock } from "@/components/Flock";
 import { Footer } from "@/components/Footer";
 import { Marked } from "@/components/Marked";
 import { RagBoard } from "@/components/RagBoard";
@@ -37,8 +36,6 @@ export default function Home() {
         Skip to content
       </a>
 
-      <Flock />
-
       <div className="home">
         <header className="sidebar">
           <div>
@@ -54,17 +51,6 @@ export default function Home() {
                 ))}
               </ul>
             </nav>
-
-            <details className="flock-note">
-              <summary>Curious about the cursor?</summary>
-              <p>
-                Twelve dots follow your mouse without touching. Point at a link
-                and they find it. Move over a line of text and they walk on it.
-                Rest on an empty spot and they all cross through the same centre
-                at once: each one books a departure time that keeps its path
-                clear.
-              </p>
-            </details>
           </div>
 
           <ul className="sidebar__socials">
