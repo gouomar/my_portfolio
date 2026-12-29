@@ -115,7 +115,11 @@ export default function Home() {
           </Section>
 
           <Section id="work" title="Selected work">
-            <h3 className="project__name">{project.name}</h3>
+            <h3 className="project__name">
+              <a href={project.repo} className="term">
+                {project.name}
+              </a>
+            </h3>
             <p className="project__text">
               <Marked text={project.text} />
             </p>
