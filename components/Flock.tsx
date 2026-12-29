@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { FlockHandle } from "@/lib/flock-core";
+import type { Flock as Handle } from "@/lib/flock";
 
 /**
  * The homepage's only client code. Desktop-only by design: a real mouse, a
@@ -26,6 +26,9 @@ function lowEndDevice(): boolean {
   );
 }
 
+/** The ducks greet once per visit, not each time the homepage is shown again. */
+let greeted = false;
+
 export function Flock() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -34,17 +37,18 @@ export function Flock() {
     if (!canvas || lowEndDevice()) return;
 
     const media = window.matchMedia(QUERY);
-    let flock: FlockHandle | null = null;
+    let flock: Handle | null = null;
     let loading = false;
     let disposed = false;
 
     const start = () => {
       if (flock || loading || !media.matches) return;
       loading = true;
-      import("@/lib/flock-core").then(({ createFlock }) => {
+      import("@/lib/flock").then(({ createFlock }) => {
         loading = false;
         if (disposed || !media.matches) return;
-        flock = createFlock(canvas);
+        flock = createFlock(canvas, greeted ? null : document.querySelector("h1"));
+        greeted = true;
         flock.setActive(!document.hidden);
         // Reveals the "Curious about the cursor?" note only when the flock really runs.
         document.documentElement.dataset.flock = "on";

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Content-Security-Policy. Every page is built once and served as-is, so a
+ * Content-Security-Policy. The page is built once and served as-is, so a
  * per-request nonce isn't possible without giving that up; Next's inline
  * bootstrap scripts are allowed instead. Dev mode also needs 'unsafe-eval'.
  */
@@ -35,13 +35,13 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 
-  // Case studies used to live at the root; keep old links working.
+  // Projects used to have their own pages: old links land on the work.
   async redirects() {
-    return [
-      { source: "/agency_brain", destination: "/work/agency-brain", permanent: true },
-      { source: "/codexion", destination: "/work/codexion", permanent: true },
-      { source: "/fly-in", destination: "/work/fly-in", permanent: true },
-    ];
+    return ["/work/:slug*", "/codexion", "/agency_brain", "/fly-in"].map((source) => ({
+      source,
+      destination: "/#work",
+      permanent: false,
+    }));
   },
 };
 

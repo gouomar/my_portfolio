@@ -4,18 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "diagrams": "tsx scripts/render-diagrams.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:flock": "tsx scripts/check-flock-shapes.ts"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
     "next": "16.2.10",
-    "next-mdx-remote": "^6.0.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "zod": "^4.4.3"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@types/node": "^20",

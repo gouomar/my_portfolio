@@ -1,11 +1,8 @@
-import Link from "next/link";
 import { Flock } from "@/components/Flock";
-import { SiteFooter } from "@/components/SiteFooter";
-import { Thumb } from "@/components/Thumb";
-import { formatMonth, getAllCaseStudies } from "@/lib/case-studies";
-import { education, otherProjects, site } from "@/lib/site";
-
-export const metadata = { alternates: { canonical: "/" } };
+import { Footer } from "@/components/Footer";
+import { Marked } from "@/components/Marked";
+import { RagBoard } from "@/components/RagBoard";
+import { about, education, experience, otherProjects, project, site } from "@/content/site";
 
 const person = {
   "@context": "https://schema.org",
@@ -17,9 +14,18 @@ const person = {
   sameAs: [site.socials.github, site.socials.linkedin],
 };
 
-export default function Home() {
-  const work = getAllCaseStudies();
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="section" aria-labelledby={`${id}-label`}>
+      <h2 id={`${id}-label`} className="label">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
+export default function Home() {
   return (
     <>
       <script
@@ -38,7 +44,7 @@ export default function Home() {
           <div>
             <h1 className="sidebar__name">{site.name}</h1>
             <p className="sidebar__role mono">{site.role}</p>
-            <p className="sidebar__tagline">“{site.tagline}”</p>
+            <p className="sidebar__tagline">{site.tagline}</p>
             <nav aria-label="Sections">
               <ul className="sidebar__nav">
                 {site.nav.map((item) => (
@@ -52,12 +58,11 @@ export default function Home() {
             <details className="flock-note">
               <summary>Curious about the cursor?</summary>
               <p>
-                Twelve dots follow your mouse, form a ring, then all cross
-                through the same centre at once, the classic case where moving
-                agents jam. Each dot books a departure time whose path stays
-                clear of the others, the same space-time planning behind{" "}
-                <Link href="/work/fly-in">Fly-In</Link>. Rest the mouse and they
-                keep reshaping, never touching.
+                Twelve dots follow your mouse without touching. Point at a link
+                and they find it. Move over a line of text and they walk on it.
+                Rest on an empty spot and they all cross through the same centre
+                at once: each one books a departure time that keeps its path
+                clear.
               </p>
             </details>
           </div>
@@ -80,57 +85,68 @@ export default function Home() {
         </header>
 
         <main id="content" className="content">
-          <section id="about" className="section about" aria-labelledby="about-label">
-            <h2 id="about-label" className="label">
-              01 — About
-            </h2>
-            <p>
-              I build backend systems where correctness under concurrency
-              matters more than how the demo looks. Two years of math and
-              physics, then two years of low-level systems work — most of what
-              I do now is making async, distributed pieces behave like one
-              thing.
-            </p>
-            <p>
-              Currently VP of <strong>Praxis</strong>, building{" "}
-              <strong>MedicAtlas</strong> with a small team. Looking for
-              backend roles centered on scalable coordination.
-            </p>
-          </section>
+          <Section id="about" title="About">
+            {about.map((paragraph, i) => (
+              <p key={paragraph}>
+                <Marked text={paragraph} />
+                {i === about.length - 1 && (
+                  <>
+                    {" "}
+                    <a href={`mailto:${site.email}`}>Write to me</a>.
+                  </>
+                )}
+              </p>
+            ))}
+          </Section>
 
-          <section id="work" className="section work" aria-labelledby="work-label">
-            <h2 id="work-label" className="label">
-              02 — Selected work
-            </h2>
-            <ul className="work-list">
-              {work.map((project) => (
-                <li key={project.slug}>
-                  <Link href={`/work/${project.slug}`} className="work-row">
-                    <Thumb slug={project.slug} />
-                    <div>
-                      <h3 className="work-row__title">{project.title}</h3>
-                      <p className="work-row__summary">{project.summary}</p>
-                      <p className="work-row__meta mono">
-                        {project.status} ·{" "}
-                        <time dateTime={project.written}>
-                          {formatMonth(project.written)}
-                        </time>
+          <Section id="experience" title="Experience">
+            {experience.map((job) => (
+              <article key={job.company}>
+                <div className="job__head">
+                  <h3 className="job__company">{job.company}</h3>
+                  <span className="job__period mono">{job.period}</span>
+                </div>
+                <p className="job__title">{job.title}</p>
+                <p className="job__summary">
+                  <Marked text={job.summary} />
+                </p>
+                <p className="job__scope">
+                  <Marked text={job.scope} />
+                </p>
+                <ol className="job__steps">
+                  {job.steps.map((step) => (
+                    <li key={step.name}>
+                      <h4>{step.name}</h4>
+                      <p>
+                        <Marked text={step.detail} />
                       </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+                    </li>
+                  ))}
+                </ol>
+                <p className="stack mono">{job.stack.join(", ")}</p>
+              </article>
+            ))}
+          </Section>
 
-          <section id="other" className="section" aria-labelledby="other-label">
-            <h2 id="other-label" className="label">
-              03 — Other projects
-            </h2>
+          <Section id="work" title="Selected work">
+            <h3 className="project__name">{project.name}</h3>
+            <p className="project__text">
+              <Marked text={project.text} />
+            </p>
+            <p className="stack mono">{project.stack.join(", ")}</p>
+            <RagBoard />
+          </Section>
+
+          <Section id="other" title="Other projects">
             <ul className="other-list">
               {otherProjects.map((project) => (
                 <li key={project.name}>
-                  <strong>{project.name}</strong> — {project.blurb}
+                  <strong>
+                    <a href={project.repo} className="term">
+                      {project.name}
+                    </a>
+                  </strong>
+                  : {project.blurb}
                 </li>
               ))}
             </ul>
@@ -139,25 +155,21 @@ export default function Home() {
                 Smaller builds (libft, push_swap, pygrep, and others) on GitHub →
               </a>
             </p>
-          </section>
+          </Section>
 
-          <section
-            id="education"
-            className="section education"
-            aria-labelledby="education-label"
-          >
-            <h2 id="education-label" className="label">
-              04 — Education
-            </h2>
+          <Section id="education" title="Education">
             {education.map((entry) => (
               <div key={entry.school} className="edu-row">
-                <span className="edu-row__school">{entry.school}</span>
+                <div>
+                  <h3 className="edu-row__school">{entry.school}</h3>
+                  <p className="edu-row__detail">{entry.detail}</p>
+                </div>
                 <span className="edu-row__period mono">{entry.period}</span>
               </div>
             ))}
-          </section>
+          </Section>
 
-          <SiteFooter />
+          <Footer />
         </main>
       </div>
     </>

@@ -1,5 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────
-   Design tokens — one palette, one type scale. Nothing animates.
+   Design tokens — one palette, one type scale. Motion only explains
+   something, and stops for anyone who asks for less.
    Every gray used for text passes 4.5:1 on --bg.
    ───────────────────────────────────────────────────────────────────── */
 :root {
@@ -85,10 +86,6 @@ textarea,
   font-variant-numeric: tabular-nums;
 }
 
-.serif {
-  font-family: var(--serif);
-}
-
 .skip-link {
   position: absolute;
   top: 0.75rem;
@@ -106,15 +103,6 @@ textarea,
 .skip-link:focus-visible {
   transform: none;
   color: var(--bg);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* Cursor flock (homepage, desktop only). Same query as components/Flock.tsx;
@@ -326,110 +314,306 @@ textarea,
 
 /* About */
 
-.about p {
+#about p {
   margin: 0;
   font-size: 1.05rem;
 }
 
-.about p + p {
+#about p + p {
   margin-top: 1rem;
   color: var(--body);
 }
 
-.about strong {
-  font-weight: 500;
-}
-
-.about .label {
+#about .label {
   margin-bottom: 1rem;
 }
 
-/* Selected work */
+/* Experience: one job, told as the steps data takes through the system */
 
-.work .label {
-  margin-bottom: 1.5rem;
+.job__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.work-list {
+.job__company {
   margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.job__period {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.job__title {
+  margin: 0.15rem 0 1rem;
+  font-weight: 500;
+}
+
+.job__summary {
+  margin: 0;
+  color: var(--body);
+}
+
+.job__steps {
+  margin: 1.5rem 0;
   padding: 0;
   list-style: none;
 }
 
-.work-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  padding: 1.5rem 0;
-  color: inherit;
-  border-bottom: 1px solid var(--rule);
-}
-
-.work-row:hover {
-  color: inherit;
-  border-bottom-color: var(--rule);
-}
-
-.thumb {
+.job__steps li {
   position: relative;
-  flex: none;
-  width: 96px;
-  height: 72px;
-  overflow: hidden;
-  background: var(--tile);
-  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  padding: 0 0 1.35rem 1.5rem;
 }
 
-.thumb svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.job__steps li:last-child {
+  padding-bottom: 0;
 }
 
-.thumb__line {
-  fill: none;
-  stroke: var(--faint);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* The path: a node per step, joined to the next one. */
+.job__steps li::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
 }
 
-.thumb__line--accent {
-  stroke: var(--accent);
-  stroke-width: 1.75;
+.job__steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  bottom: -0.2rem;
+  left: 4px;
+  width: 1px;
+  background: var(--accent-line);
 }
 
-.thumb__dot {
-  fill: var(--faint);
+.job__steps h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-.thumb__dot--accent {
-  fill: var(--accent);
-}
-
-.work-row__title {
-  margin: 0 0 0.25rem;
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.work-row:hover .work-row__title {
-  color: var(--accent);
-}
-
-.work-row__summary {
+.job__steps p {
   margin: 0;
   color: var(--body);
   font-size: 0.95rem;
 }
 
-.work-row__meta {
-  margin: 0.5rem 0 0;
+/* A number worth noticing, without leaving the sentence. */
+mark {
+  padding: 0.05em 0.25em;
+  background: rgba(53, 80, 107, 0.08);
+  color: var(--ink);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* A word that leads to its definition */
+.term {
+  color: inherit;
+  border-bottom: 1px dotted var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+.term:hover,
+.term:focus-visible {
+  background: rgba(53, 80, 107, 0.08);
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent);
+}
+
+.job__scope {
+  margin: 0.75rem 0 0;
+  color: var(--body);
+}
+
+.stack {
+  margin: 0.75rem 0 0;
   color: var(--faint);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+}
+
+/* Selected work */
+
+.project__name {
+  margin: 0 0 0.25rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.project__text {
+  margin: 0;
+  color: var(--body);
+  font-size: 0.95rem;
+}
+
+/* The board: 99 bars, and the score is how much of them is filled */
+
+.board {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.board .board__title {
+  margin: 0.8rem 0 0.5rem;
+  color: var(--body);
+}
+
+.board button {
+  margin: 0;
+  color: var(--body);
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.board__row {
+  position: relative;
+  display: flex;
+}
+
+.board__steps {
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.board .board__steps button {
+  padding: 0;
+  color: var(--ink);
+  border-bottom: 1px dotted var(--accent);
+}
+
+.board .board__steps button:hover {
+  background: rgba(53, 80, 107, 0.08);
+  border-bottom-style: solid;
+}
+
+.board__steps button:not(:first-of-type) {
+  position: relative;
+  margin-left: 2rem;
+}
+
+.board__steps button:not(:first-of-type)::before {
+  content: "→" / "";
+  position: absolute;
+  left: -1.5rem;
+  color: var(--faint);
+}
+
+.board__layers {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.board .board__layers button {
+  padding: 0.2rem 0.75rem;
+  border: 1px dashed #a59f90;
+  border-radius: 1rem;
+}
+
+.board .board__layers button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.board__strip {
+  display: flex;
+  gap: 2px;
+  height: 3.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.board__strip > span {
+  flex: 1;
+  background: var(--tile);
+}
+
+.board__strip > span > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: bottom;
+}
+
+.board__metrics {
+  justify-content: space-between;
+}
+
+.board .board__metrics button {
+  display: grid;
+  padding: 0.35rem 0 0.2rem;
+  text-align: left;
+  border-top: 2px solid transparent;
+}
+
+.board .board__metrics button[data-shown="true"] {
+  color: var(--ink);
+  border-top-color: var(--accent);
+}
+
+.board__value {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+/* The cloud: --x is the middle of the item it explains */
+.board__cloud {
+  --w: min(17rem, 100%);
+  --left: clamp(0px, calc(var(--x) - var(--w) / 2), calc(100% - var(--w)));
+  position: absolute;
+  left: var(--left);
+  z-index: 2;
+  width: var(--w);
+  padding: 0.6rem 0.85rem;
+  color: var(--body);
+  background: #fffdf8;
+  border-radius: 0.9rem;
+  box-shadow: 0 6px 24px rgba(53, 80, 107, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.board__cloud strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.board__steps .board__cloud,
+.board__layers .board__cloud {
+  bottom: calc(100% + 0.6rem);
+  transform: translateY(6px);
+}
+
+.board__metrics .board__cloud {
+  top: calc(100% + 0.6rem);
+  transform: translateY(-6px);
+}
+
+.board .board__cloud[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
 
 /* Other projects */
@@ -455,10 +639,6 @@ textarea,
 
 /* Education */
 
-.education {
-  margin-bottom: 3rem;
-}
-
 .edu-row {
   display: flex;
   justify-content: space-between;
@@ -471,7 +651,15 @@ textarea,
 }
 
 .edu-row__school {
+  margin: 0;
+  font-size: 0.95rem;
   font-weight: 500;
+}
+
+.edu-row__detail {
+  margin: 0;
+  color: var(--body);
+  font-size: 0.875rem;
 }
 
 .edu-row__period {
@@ -502,224 +690,49 @@ textarea,
   color: var(--ink);
 }
 
-/* ── Case study ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .board__strip > span > span {
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease;
+  }
 
-.case {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 6rem clamp(1.5rem, 6vw, 2.5rem) 6rem;
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
+  .board__layers button,
+  .board__metrics button {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
 
-.case__back {
-  margin: 0 0 1.5rem;
-  font-size: 0.8rem;
-}
+  .board__cloud {
+    transition:
+      opacity 0.18s ease,
+      transform 0.25s ease,
+      visibility 0.18s;
+  }
 
-.case__back a {
-  color: var(--muted);
-  border-bottom: none;
-}
-
-.case__back a:hover {
-  color: var(--ink);
-}
-
-.case__title {
-  margin: 0 0 0.9rem;
-  font-family: var(--serif);
-  font-size: clamp(2rem, 6vw, 2.4rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.case__lede {
-  margin: 0 0 1.75rem;
-  color: var(--body);
-  font-size: 1.1rem;
-}
-
-.case__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 2rem;
-  margin: 0 0 2.5rem;
-  padding: 1rem 0 1.5rem;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.case__meta dt {
-  margin: 0 0 0.25rem;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.case__meta dd {
-  margin: 0;
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.case__section {
-  margin-bottom: 2.25rem;
-}
-
-.case__section h2 {
-  margin: 0 0 0.75rem;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.case__section p {
-  margin: 0;
-  max-width: 68ch;
-}
-
-.case__section p + p {
-  margin-top: 1rem;
-}
-
-.case__section code {
-  font-family: var(--mono);
-  font-size: 0.88em;
-}
-
-/* The one diagram: a 220px strip with a caption, sized like content. */
-
-.flow {
-  margin: 0 0 2.5rem;
-}
-
-.flow__steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1.75rem;
-  min-height: 220px;
-  margin: 0 0 0.6rem;
-  padding: 1.5rem 1.25rem;
-  list-style: none;
-  background: var(--tile);
-  border: 1px solid var(--rule);
-}
-
-.flow__step {
-  position: relative;
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  max-width: 9.5rem;
-  text-align: center;
-}
-
-.flow__step + .flow__step::before {
-  content: "→";
-  position: absolute;
-  top: 0.45rem;
-  left: -1.35rem;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.8rem;
-}
-
-.flow__node {
-  padding: 0.4rem 0.6rem;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  line-height: 1.35;
-}
-
-.flow__step--accent .flow__node {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.flow__note {
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.35;
-}
-
-.flow__caption {
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-}
-
-/* Numbers */
-
-.case__numbers {
-  margin: 2.75rem 0 0;
-}
-
-.stats {
-  display: flex;
-  gap: 1px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-}
-
-.stat {
-  flex: 1;
-  min-width: 0;
-  padding: 1.5rem 1.25rem;
-  background: var(--bg);
-}
-
-.stat p {
-  margin: 0;
-}
-
-.stat__value {
-  margin-bottom: 0.35rem !important;
-  color: var(--accent);
-  font-size: clamp(1.4rem, 3.5vw, 1.75rem);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.stat__label {
-  color: var(--body);
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.stat__method {
-  margin-top: 0.6rem !important;
-  color: var(--faint);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
-.case .footer {
-  margin-top: 3rem;
+  .board__cloud[data-open="true"] {
+    transition:
+      opacity 0.18s ease,
+      transform 0.25s ease,
+      left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 /* 404 */
 
-.not-found__list {
-  margin: 0 0 2.5rem;
-  padding-left: 1.1rem;
+.not-found {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
 }
 
-.not-found__list li + li {
-  margin-top: 0.4rem;
+.not-found h1 {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  line-height: 1.15;
 }
 
 /* ── Below tablet width: the sidebar stacks on top ───────────────────── */
@@ -750,26 +763,31 @@ textarea,
   }
 }
 
-@media (max-width: 760px) {
-  .flow__steps {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.5rem;
+@media (max-width: 520px) {
+  .job__steps li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
   }
 
-  .flow__step {
-    max-width: none;
+  .board .board__title {
+    min-height: 3em;
   }
 
-  .flow__step + .flow__step::before {
-    content: "↓";
-    top: -1.35rem;
-    left: 50%;
-    transform: translateX(-50%);
+  .board__steps {
+    justify-content: space-between;
+    font-size: 0.75rem;
   }
 
-  .stats {
-    flex-direction: column;
+  .board__steps button:not(:first-of-type) {
+    margin-left: 0;
+  }
+
+  .board__steps button:not(:first-of-type)::before {
+    left: -0.95rem;
+  }
+
+  .board__strip {
+    gap: 1px;
   }
 }
 
@@ -793,9 +811,7 @@ textarea,
   .skip-link,
   .flock,
   .flock-note,
-  .sidebar nav,
-  .case__back,
-  .thumb {
+  .sidebar nav {
     display: none;
   }
 
@@ -811,8 +827,7 @@ textarea,
     border: none;
   }
 
-  .content,
-  .case {
+  .content {
     max-width: none;
     padding: 0;
   }
@@ -829,15 +844,8 @@ textarea,
     word-break: break-all;
   }
 
-  .section,
-  .case__section,
-  .flow,
-  .stats {
+  .job__steps li,
+  .board {
     break-inside: avoid;
-  }
-
-  .flow__steps,
-  .stat {
-    background: #fff;
   }
 }
