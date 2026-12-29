@@ -76,6 +76,7 @@ export const about = [
 
 export const project = {
   name: "Codebase RAG",
+  repo: "https://github.com/gouomar/Rag",
   text: "Ask a question about the 1,969-file vLLM codebase and get an answer with the exact places it came from. All on a laptop CPU, with no paid API. Built from scratch: a chunker that cuts at functions, BM25 ranking, hybrid search, an index that updates **only what changed**, a CLI and an HTTP API.",
   stack: ["Python", "BM25", "MiniLM", "Qwen3-0.6B", "FastAPI"],
 };
